@@ -2,7 +2,7 @@
 Classification pipeline — combines rule-based scoring with a TF-IDF fallback.
 """
 
-from typing import Tuple, Dict
+from typing import Dict
 from app.classifier.rule_based import classify as rule_classify, get_all_scores
 
 # Confidence threshold below which we consider the result ambiguous
@@ -19,7 +19,7 @@ def classify_email(subject: str, body: str) -> Dict:
 
     Returns:
         dict with keys: category, confidence, scores, method
-    "
+    """
     # Combine subject + body for scoring
     full_text = f"{subject}\n{body}"
 

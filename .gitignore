@@ -18,8 +18,8 @@ ENV/
 # Database (contains real data — do not commit)
 data/shipping.db
 data/*.db
-
-# User credentials (contains passwords — NEVER commit)
+data/*.db-shm
+data/*.db-wal
 data/users.json
 
 # Environment variables
