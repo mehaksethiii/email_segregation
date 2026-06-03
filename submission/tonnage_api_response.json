@@ -1,0 +1,80 @@
+{
+  "endpoint": "GET /api/tonnage",
+  "base_url": "https://email-segregation.onrender.com",
+  "status": 200,
+  "total_records": 6,
+  "records": [
+    {
+      "id": 1,
+      "vessel_name": null,
+      "account_name": "Neptune Maritime Brokers",
+      "open_port": null,
+      "open_date": null,
+      "vessel_type": "BULK CARRIER",
+      "vessel_size_dwt": null,
+      "built_year": null,
+      "confidence": 0.9608,
+      "created_at": "2026-06-03T19:56:43.021721"
+    },
+    {
+      "id": 2,
+      "vessel_name": "OCEAN CROWN",
+      "account_name": "Atlas Shipping Inc",
+      "open_port": "Hamburg, Germany",
+      "open_date": "7TH JUNE 2026",
+      "vessel_type": "BULK CARRIER (SCRUBBER)",
+      "vessel_size_dwt": 63400,
+      "built_year": 2015,
+      "confidence": 1.0,
+      "created_at": "2026-06-03T19:57:20.571370"
+    },
+    {
+      "id": 3,
+      "vessel_name": "BLUE HORIZON",
+      "account_name": "Atlas Shipping Inc",
+      "open_port": "Antwerp, Belgium",
+      "open_date": "9TH JUNE 2026",
+      "vessel_type": "BULK CARRIER (SCRUBBER)",
+      "vessel_size_dwt": 55200,
+      "built_year": 2015,
+      "confidence": 1.0,
+      "created_at": "2026-06-03T19:57:20.572560"
+    },
+    {
+      "id": 4,
+      "vessel_name": "AEGEAN STAR",
+      "account_name": "Atlas Shipping Inc",
+      "open_port": "Piraeus, Greece",
+      "open_date": "6TH JUNE 2026",
+      "vessel_type": "BULK CARRIER (SCRUBBER)",
+      "vessel_size_dwt": 46800,
+      "built_year": 2015,
+      "confidence": 1.0,
+      "created_at": "2026-06-03T19:57:20.573342"
+    },
+    {
+      "id": 5,
+      "vessel_name": "MARE NOSTRUM",
+      "account_name": "Atlas Shipping Inc",
+      "open_port": "Istanbul, Turkey",
+      "open_date": "11TH JUNE 2026",
+      "vessel_type": "BULK CARRIER (SCRUBBER)",
+      "vessel_size_dwt": 38500,
+      "built_year": 2015,
+      "confidence": 1.0,
+      "created_at": "2026-06-03T19:57:20.574284"
+    },
+    {
+      "id": 6,
+      "vessel_name": "SARONIC PRIDE",
+      "account_name": "Atlas Shipping Inc",
+      "open_port": "Rotterdam, Netherlands",
+      "open_date": "05-08 JUNE",
+      "vessel_type": "BULK CARRIER (SCRUBBER)",
+      "vessel_size_dwt": 76000,
+      "built_year": 2015,
+      "confidence": 1.0,
+      "created_at": "2026-06-03T19:57:20.575020"
+    }
+  ]
+}

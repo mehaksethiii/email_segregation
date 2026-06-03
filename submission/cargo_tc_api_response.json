@@ -1,0 +1,20 @@
+{
+  "endpoint": "GET /api/cargo-tc",
+  "base_url": "https://email-segregation.onrender.com",
+  "status": 200,
+  "total_records": 1,
+  "records": [
+    {
+      "id": 1,
+      "account_name": "Euro Bulk Carriers Pte Ltd",
+      "cargo_name": "Grains / Fertilizers",
+      "delivery_port": null,
+      "redelivery_port": null,
+      "duration": "45-50 DAYS",
+      "laycan": "15-22 JUNE 2026",
+      "cargo_type": "GRAIN",
+      "confidence": 0.8495,
+      "created_at": "2026-06-03T19:58:50.176274"
+    }
+  ]
+}

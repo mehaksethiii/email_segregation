@@ -1,0 +1,11 @@
+{
+  "endpoint": "GET /api/stats",
+  "base_url": "https://email-segregation.onrender.com",
+  "status": 200,
+  "data": {
+    "total_tonnage": 6,
+    "total_cargo_vc": 1,
+    "total_cargo_tc": 1,
+    "total_records": 8
+  }
+}

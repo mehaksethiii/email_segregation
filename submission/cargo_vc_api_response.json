@@ -1,0 +1,22 @@
+{
+  "endpoint": "GET /api/cargo-vc",
+  "base_url": "https://email-segregation.onrender.com",
+  "status": 200,
+  "total_records": 1,
+  "records": [
+    {
+      "id": 1,
+      "account_name": "Attn Chartering",
+      "cargo_name": "Soybeans IN BULK",
+      "loading_port": "Santos, Brazil",
+      "discharge_port": "Rotterdam + Antwerp",
+      "laycan": "20-30 JUNE 2026",
+      "cargo_type": "GRAIN",
+      "quantity": "25,000 - 30,000 MTS",
+      "load_rate": "2,000 MTS PWWD SSHEX",
+      "discharge_rate": "3,000 MTS PWWD SSHEX",
+      "confidence": 0.9121,
+      "created_at": "2026-06-03T19:58:13.591413"
+    }
+  ]
+}
