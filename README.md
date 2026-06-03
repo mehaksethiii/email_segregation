@@ -1,3 +1,13 @@
+---
+title: Shipmail AI
+emoji: 🚢
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # Shipping Email Segregation & Data Extraction System
 
 A fully local, rule-based + ML system that automatically reads incoming shipping emails,
