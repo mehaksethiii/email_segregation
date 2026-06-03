@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShipMail AI — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0f1117;--surface:#1a1d27;--border:#2a2d3e;
+      --primary:#6c63ff;--primary-d:#5a52e0;
+      --text:#e2e8f0;--muted:#8892a4;
+      --success:#10b981;--danger:#ef4444;
+    }
+    body{
+      font-family:'Inter',system-ui,sans-serif;
+      background:var(--bg);color:var(--text);
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background-image:
+        radial-gradient(ellipse at 20% 50%,rgba(108,99,255,.15) 0%,transparent 60%),
+        radial-gradient(ellipse at 80% 20%,rgba(16,185,129,.10) 0%,transparent 50%);
+    }
+    .wrap{width:100%;max-width:420px;padding:1rem}
+
+    /* Logo */
+    .logo-row{text-align:center;margin-bottom:2rem}
+    .logo-icon{font-size:2.8rem;display:block;margin-bottom:.5rem}
+    .logo-name{
+      font-size:1.7rem;font-weight:800;
+      background:linear-gradient(135deg,#6c63ff,#10b981);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .logo-sub{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+
+    /* Card */
+    .card{
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:16px;padding:2rem;
+      box-shadow:0 24px 60px rgba(0,0,0,.5);
+    }
+
+    /* Tabs */
+    .auth-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.75rem}
+    .auth-tab{
+      flex:1;text-align:center;padding:.7rem;
+      font-size:.9rem;font-weight:600;color:var(--muted);
+      cursor:pointer;border-bottom:2px solid transparent;
+      transition:all .2s;
+    }
+    .auth-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+    .auth-tab:hover:not(.active){color:var(--text)}
+
+    /* Forms */
+    .form-panel{display:none}
+    .form-panel.active{display:block}
+
+    .form-title{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+    .form-sub{font-size:.83rem;color:var(--muted);margin-bottom:1.4rem}
+
+    .form-group{margin-bottom:1rem}
+    label{
+      display:block;font-size:.75rem;font-weight:600;color:var(--muted);
+      text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;
+    }
+    input{
+      width:100%;padding:.7rem 1rem;
+      background:#0d0f16;border:1px solid var(--border);
+      border-radius:8px;color:var(--text);
+      font-size:.93rem;font-family:inherit;
+      transition:border-color .2s;
+    }
+    input:focus{outline:none;border-color:var(--primary)}
+    input::placeholder{color:#3d4455}
+
+    /* Password strength */
+    .strength-bar{height:3px;border-radius:2px;background:var(--border);margin-top:.4rem;overflow:hidden}
+    .strength-fill{height:100%;width:0;border-radius:2px;transition:width .3s,background .3s}
+
+    .btn{
+      width:100%;padding:.8rem;background:var(--primary);color:#fff;
+      border:none;border-radius:8px;font-size:.95rem;font-weight:700;
+      cursor:pointer;transition:background .2s,transform .1s;
+      margin-top:.4rem;font-family:inherit;
+    }
+    .btn:hover{background:var(--primary-d)}
+    .btn:active{transform:scale(.98)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+
+    /* Messages */
+    .msg{
+      border-radius:8px;padding:.7rem 1rem;
+      font-size:.84rem;margin-bottom:1rem;display:none;
+    }
+    .msg.error{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+    .msg.success{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#6ee7b7}
+
+    .loading{display:none;text-align:center;color:var(--muted);font-size:.84rem;margin-top:.5rem}
+
+    /* Switch link */
+    .switch-link{
+      text-align:center;font-size:.8rem;color:var(--muted);
+      margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);
+    }
+    .switch-link a{color:var(--primary);cursor:pointer;text-decoration:none;font-weight:600}
+    .switch-link a:hover{text-decoration:underline}
+
+    /* Hint */
+    .hint{
+      text-align:center;font-size:.75rem;color:var(--muted);
+      margin-top:.75rem;
+    }
+    .hint code{
+      background:#0d0f16;padding:.15rem .4rem;border-radius:4px;
+      font-family:monospace;color:var(--primary);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Logo -->
+  <div class="logo-row">
+    <span class="logo-icon">⚓</span>
+    <div class="logo-name">ShipMail AI</div>
+    <div class="logo-sub">Maritime Intelligence Platform</div>
+  </div>
+
+  <div class="card">
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</div>
+      <div class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Create Account</div>
+    </div>
+
+    <!-- ===== LOGIN PANEL ===== -->
+    <div class="form-panel active" id="panel-login">
+      <div class="form-title">Welcome back</div>
+      <div class="form-sub">Sign in to your ShipMail AI account</div>
+
+      <div class="msg error" id="login-err"></div>
+
+      <form onsubmit="doLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-user" placeholder="Enter username"
+                 autocomplete="username" required/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="Enter password"
+                 autocomplete="current-password" required/>
+        </div>
+        <button type="submit" class="btn" id="login-btn">Sign In</button>
+      </form>
+      <div class="loading" id="login-loading">⏳ Signing in...</div>
+
+      <div class="hint">
+        Default admin — <code>admin</code> / <code>shipmail2026</code>
+      </div>
+
+      <div class="switch-link">
+        Don't have an account? <a onclick="switchTab('signup')">Create one</a>
+      </div>
+    </div>
+
+    <!-- ===== SIGNUP PANEL ===== -->
+    <div class="form-panel" id="panel-signup">
+      <div class="form-title">Create your account</div>
+      <div class="form-sub">Join ShipMail AI — it's free</div>
+
+      <div class="msg error"   id="signup-err"></div>
+      <div class="msg success" id="signup-ok"></div>
+
+      <form onsubmit="doSignup(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="signup-user"
+                 placeholder="3–30 chars, letters/numbers/underscore"
+                 autocomplete="username" required
+                 oninput="validateSignupLive()"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signup-pass"
+                 placeholder="Minimum 6 characters"
+                 autocomplete="new-password" required
+                 oninput="updateStrength()"/>
+          <div class="strength-bar">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="signup-confirm"
+                 placeholder="Re-enter your password"
+                 autocomplete="new-password" required
+                 oninput="validateSignupLive()"/>
+        </div>
+        <div id="signup-hint" style="font-size:.78rem;color:#f59e0b;margin-top:.5rem;display:none"></div>
+        <button type="submit" class="btn" id="signup-btn">Create Account</button>
+      </form>
+      <div class="loading" id="signup-loading">⏳ Creating account...</div>
+
+      <div class="switch-link">
+        Already have an account? <a onclick="switchTab('login')">Sign in</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ---- Tab switching ----
+function switchTab(tab) {
+  document.getElementById('panel-login').classList.toggle('active',  tab==='login');
+  document.getElementById('panel-signup').classList.toggle('active', tab==='signup');
+  document.getElementById('tab-login').classList.toggle('active',  tab==='login');
+  document.getElementById('tab-signup').classList.toggle('active', tab==='signup');
+  // Clear messages
+  ['login-err','signup-err','signup-ok'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.style.display='none'; el.textContent='';
+  });
+}
+
+// ---- Password strength ----
+function updateStrength() {
+  const pw   = document.getElementById('signup-pass').value;
+  const fill = document.getElementById('strength-fill');
+  let score  = 0;
+  if (pw.length >= 6)           score++;
+  if (pw.length >= 10)          score++;
+  if (/[A-Z]/.test(pw))         score++;
+  if (/[0-9]/.test(pw))         score++;
+  if (/[^A-Za-z0-9]/.test(pw))  score++;
+  const pct   = (score/5)*100;
+  const color = score<=1?'#ef4444':score<=2?'#f59e0b':score<=3?'#6c63ff':'#10b981';
+  fill.style.width      = pct+'%';
+  fill.style.background = color;
+  validateSignupLive();
+}
+
+function validateSignupLive() {
+  const pw   = document.getElementById('signup-pass').value;
+  const cf   = document.getElementById('signup-confirm').value;
+  const un   = document.getElementById('signup-user').value;
+  const hint = document.getElementById('signup-hint');
+
+  // Build hint message
+  let msg = '';
+  if (un.length > 0 && !/^[a-zA-Z0-9_]{3,30}$/.test(un))
+    msg = '⚠ Username must be 3–30 chars, letters/numbers/underscore only';
+  else if (pw.length > 0 && pw.length < 6)
+    msg = '⚠ Password must be at least 6 characters';
+  else if (cf.length > 0 && pw !== cf)
+    msg = '⚠ Passwords do not match';
+
+  hint.textContent  = msg;
+  hint.style.display = msg ? 'block' : 'none';
+
+  // Button is always clickable — server will validate
+  document.getElementById('signup-btn').disabled = false;
+}
+
+// ---- Login ----
+async function doLogin(e) {
+  e.preventDefault();
+  const un  = document.getElementById('login-user').value.trim();
+  const pw  = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-err');
+  const btn = document.getElementById('login-btn');
+  const loading = document.getElementById('login-loading');
+
+  err.style.display='none';
+  btn.style.display='none';
+  loading.style.display='block';
+
+  try {
+    const res  = await fetch('/api/auth/login', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:un, password:pw})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail||'Login failed');
+
+    localStorage.setItem('shipmail_token', data.access_token);
+    localStorage.setItem('shipmail_user',  data.username);
+    localStorage.setItem('shipmail_role',  data.role);
+    window.location.href = '/dashboard';
+  } catch(ex) {
+    err.textContent   = '⚠ ' + ex.message;
+    err.style.display = 'block';
+    btn.style.display = 'block';
+    loading.style.display = 'none';
+  }
+}
+
+// ---- Signup ----
+async function doSignup(e) {
+  e.preventDefault();
+  const un  = document.getElementById('signup-user').value.trim();
+  const pw  = document.getElementById('signup-pass').value;
+  const cf  = document.getElementById('signup-confirm').value;
+  const err = document.getElementById('signup-err');
+  const ok  = document.getElementById('signup-ok');
+  const btn = document.getElementById('signup-btn');
+  const loading = document.getElementById('signup-loading');
+  const hint    = document.getElementById('signup-hint');
+
+  err.style.display = ok.style.display = 'none';
+  hint.style.display = 'none';
+
+  // Client-side checks with clear messages
+  if (!un) {
+    err.textContent = '⚠ Please enter a username'; err.style.display='block'; return;
+  }
+  if (!/^[a-zA-Z0-9_]{3,30}$/.test(un)) {
+    err.textContent = '⚠ Username must be 3–30 chars (letters, numbers, underscore only)';
+    err.style.display='block'; return;
+  }
+  if (pw.length < 6) {
+    err.textContent = '⚠ Password must be at least 6 characters';
+    err.style.display='block'; return;
+  }
+  if (pw !== cf) {
+    err.textContent = '⚠ Passwords do not match';
+    err.style.display='block'; return;
+  }
+
+  btn.style.display    = 'none';
+  loading.style.display= 'block';
+
+  try {
+    const res  = await fetch('/api/auth/signup', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:un, password:pw, confirm_password:cf})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Signup failed');
+
+    localStorage.setItem('shipmail_token', data.access_token);
+    localStorage.setItem('shipmail_user',  data.username);
+    localStorage.setItem('shipmail_role',  data.role);
+
+    ok.textContent   = '✅ Account created! Redirecting to dashboard...';
+    ok.style.display = 'block';
+    setTimeout(() => { window.location.href = '/dashboard'; }, 800);
+  } catch(ex) {
+    err.textContent   = '⚠ ' + ex.message;
+    err.style.display = 'block';
+    btn.style.display = 'block';
+    loading.style.display = 'none';
+  }
+}
+
+// If already logged in skip to dashboard
+if (localStorage.getItem('shipmail_token')) {
+  window.location.href = '/dashboard';
+}
+</script>
+</body>
+</html>

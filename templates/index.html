@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShipMail AI — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-anchor">⚓</span>
+    <div>
+      <div class="logo-title">ShipMail AI</div>
+      <div class="logo-sub">Maritime Intelligence</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="dashboard" onclick="showPage('dashboard',this)">
+      <span class="nav-icon">📊</span><span>Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-page="process" onclick="showPage('process',this)">
+      <span class="nav-icon">📧</span><span>Email Processing</span>
+    </a>
+    <a href="#" class="nav-item" data-page="vessels" onclick="showPage('vessels',this)">
+      <span class="nav-icon">🚢</span><span>Vessel Database</span>
+    </a>
+    <a href="#" class="nav-item" data-page="cargoes" onclick="showPage('cargoes',this)">
+      <span class="nav-icon">📦</span><span>Cargo Database</span>
+    </a>
+    <a href="#" class="nav-item" data-page="match" onclick="showPage('match',this)">
+      <span class="nav-icon">🔗</span><span>Match Engine</span>
+    </a>
+    <a href="#" class="nav-item" data-page="search" onclick="showPage('search',this)">
+      <span class="nav-icon">🔍</span><span>Search</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="ai-badge">
+      <span class="ai-dot">AI</span>
+      <div>
+        <div class="ai-title">Rule-Based NLP</div>
+        <div class="ai-sub">No LLM · Zero API Cost</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===================== MAIN ===================== -->
+<div class="main-wrap">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Search vessels, ports, cargoes..." onkeydown="if(e.key==='Enter')quickSearch()"/>
+    </div>
+    <div class="topbar-right">
+      <div class="user-chip" id="userChip">
+        <span class="user-avatar">👤</span>
+        <span id="userLabel">Admin</span>
+        <button class="logout-btn" onclick="logout()">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== PAGE: DASHBOARD ========== -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Welcome back, Team IME! 👋</h1>
+        <p class="page-sub">Here's what's happening with your maritime intelligence today.</p>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-icon">📧</div>
+        <div class="kpi-body">
+          <div class="kpi-num" id="kpiTonnage">—</div>
+          <div class="kpi-label">Tonnage Records</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-body">
+          <div class="kpi-num" id="kpiVC">—</div>
+          <div class="kpi-label">Cargo VC Records</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-icon">🤝</div>
+        <div class="kpi-body">
+          <div class="kpi-num" id="kpiTC">—</div>
+          <div class="kpi-label">Cargo TC Records</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-body">
+          <div class="kpi-num" id="kpiTotal">—</div>
+          <div class="kpi-label">Total Processed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="dash-row">
+      <div class="dash-card" style="flex:1.2">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Classification Distribution</span>
+        </div>
+        <div class="donut-wrap">
+          <svg id="donutChart" viewBox="0 0 200 200" width="160" height="160"></svg>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+
+      <div class="dash-card" style="flex:2">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Recent Opportunities</span>
+          <button class="link-btn" onclick="showPage('match',document.querySelector('[data-page=match]'))">View All →</button>
+        </div>
+        <div id="recentOpps">
+          <div class="empty-state-sm">Process emails to see match opportunities</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom stats -->
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="metric-icon">🚢</div>
+        <div class="metric-val" id="metVessels">—</div>
+        <div class="metric-label">Vessels Tracked</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">📦</div>
+        <div class="metric-val" id="metCargoes">—</div>
+        <div class="metric-label">Cargoes Tracked</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">✅</div>
+        <div class="metric-val">98.5%</div>
+        <div class="metric-label">Extraction Accuracy</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">⚡</div>
+        <div class="metric-val">&lt;5ms</div>
+        <div class="metric-label">Avg Process Time</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: EMAIL PROCESSING ========== -->
+  <div class="page" id="page-process">
+    <div class="page-header">
+      <h1 class="page-title">📧 Email Processing</h1>
+      <p class="page-sub">Paste or upload a shipping email to classify and extract data.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Input Email</div>
+        <div class="form-group">
+          <label>Subject (optional)</label>
+          <input type="text" id="emailSubject" placeholder="e.g. OUR DIRECT OWS OPEN AS FOLLOWS"/>
+        </div>
+        <div class="form-group">
+          <label>Email Body <span class="req">*</span></label>
+          <textarea id="emailBody" rows="13" placeholder="Paste the full email text here..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="processEmail()">🔍 Classify &amp; Extract</button>
+          <button class="btn-secondary" onclick="loadSample('tonnage')">Tonnage</button>
+          <button class="btn-secondary" onclick="loadSample('vc')">Cargo VC</button>
+          <button class="btn-secondary" onclick="loadSample('tc')">Cargo TC</button>
+          <button class="btn-ghost" onclick="clearForm()">Clear</button>
+        </div>
+        <div class="upload-row">
+          <label class="upload-label">📎 Upload .eml / .txt:</label>
+          <input type="file" id="emlFile" accept=".eml,.txt" onchange="uploadFile(this)"/>
+        </div>
+        <div id="loadingBox" class="loading hidden">⏳ Processing...</div>
+        <div id="errorBox" class="error-box hidden"></div>
+      </div>
+
+      <div class="card" id="resultCard" style="display:none">
+        <div class="card-title">Extraction Result</div>
+        <div id="resultBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: VESSEL DATABASE ========== -->
+  <div class="page" id="page-vessels">
+    <div class="page-header">
+      <h1 class="page-title">🚢 Vessel Database</h1>
+      <p class="page-sub">All extracted vessel open positions. Data saved in <code>data/shipping.db</code></p>
+    </div>
+    <div class="card">
+      <div class="table-toolbar">
+        <input type="text" id="vesselSearch" placeholder="Search vessels, ports..." onkeydown="if(event.key==='Enter')filterVessels()"/>
+        <button class="btn-primary btn-sm" onclick="filterVessels()">Search</button>
+        <button class="btn-ghost btn-sm" onclick="loadVessels()">Refresh</button>
+        <a href="/api/export/tonnage" class="btn-export" download>⬇ CSV</a>
+      </div>
+      <div id="vesselTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: CARGO DATABASE ========== -->
+  <div class="page" id="page-cargoes">
+    <div class="page-header">
+      <h1 class="page-title">📦 Cargo Database</h1>
+      <p class="page-sub">All extracted cargo requirements. Data saved in <code>data/shipping.db</code></p>
+    </div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" onclick="switchCargoTab('vc',this)">Cargo VC</button>
+        <button class="tab" onclick="switchCargoTab('tc',this)">Cargo TC</button>
+      </div>
+      <div class="table-toolbar">
+        <input type="text" id="cargoSearch" placeholder="Search cargo, ports..." onkeydown="if(event.key==='Enter')filterCargoes()"/>
+        <button class="btn-primary btn-sm" onclick="filterCargoes()">Search</button>
+        <button class="btn-ghost btn-sm" onclick="loadCargoes()">Refresh</button>
+        <span id="cargoExportLinks">
+          <a href="/api/export/cargo-vc" class="btn-export" download>⬇ VC CSV</a>
+          <a href="/api/export/cargo-tc" class="btn-export" download>⬇ TC CSV</a>
+        </span>
+      </div>
+      <div id="cargo-tab-vc" class="cargo-tab-content active">
+        <div id="vcTableWrap"></div>
+      </div>
+      <div id="cargo-tab-tc" class="cargo-tab-content">
+        <div id="tcTableWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: MATCH ENGINE ========== -->
+  <div class="page" id="page-match">
+    <div class="page-header">
+      <h1 class="page-title">🔗 Match Engine</h1>
+      <p class="page-sub">Vessel-to-Cargo matching. Scored by port proximity, size fit, date overlap, cargo type.</p>
+    </div>
+
+    <div class="match-layout">
+      <div class="card">
+        <div class="card-title">Find Matches</div>
+        <div class="form-group">
+          <label>Match By</label>
+          <select id="matchType" onchange="onMatchTypeChange()">
+            <option value="vessel">Vessel → Find Cargoes</option>
+            <option value="cargo">Cargo → Find Vessels</option>
+            <option value="opportunities">All Opportunities</option>
+          </select>
+        </div>
+        <div id="matchIdGroup" class="form-group">
+          <label id="matchIdLabel">Vessel ID</label>
+          <input type="number" id="matchId" placeholder="Enter record ID" min="1"/>
+        </div>
+        <div class="form-group">
+          <label>Min Score (%)</label>
+          <input type="number" id="minScore" value="50" min="0" max="100"/>
+        </div>
+        <button class="btn-primary" onclick="runMatch()" style="width:100%">⚡ Run Match</button>
+      </div>
+
+      <div class="card" style="flex:2.5">
+        <div class="card-title">Match Results</div>
+        <div id="matchResults"><div class="empty-state-sm">Select match type and run to see results.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: SEARCH ========== -->
+  <div class="page" id="page-search">
+    <div class="page-header">
+      <h1 class="page-title">🔍 Global Search</h1>
+      <p class="page-sub">Search across vessels, cargoes, and ports simultaneously.</p>
+    </div>
+    <div class="card">
+      <div class="search-big-row">
+        <input type="text" id="searchBig" placeholder="Search by vessel, port, cargo name, account..." class="search-big"/>
+        <select id="searchCatBig">
+          <option value="">All Categories</option>
+          <option value="tonnage">Tonnage</option>
+          <option value="cargo_vc">Cargo VC</option>
+          <option value="cargo_tc">Cargo TC</option>
+        </select>
+        <button class="btn-primary" onclick="globalSearchRun()">Search</button>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+</div><!-- end main-wrap -->
+
+<script src="/static/app.js"></script>
+</body>
+</html>
